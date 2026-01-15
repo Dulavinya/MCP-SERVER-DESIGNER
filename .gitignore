@@ -1,0 +1,48 @@
+
+# Node / npm
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+# Build output
+dist/
+out/
+lib/
+build/
+
+# Webview build output
+
+webview/dist/
+webview/build/
+
+
+# VS Code extension build
+
+*.vsix
+
+
+# Environment files
+
+.env
+.env.*
+
+
+# OS files
+
+.DS_Store
+Thumbs.db
+
+
+# Editor files
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+
+
+# Logs
+
+*.log

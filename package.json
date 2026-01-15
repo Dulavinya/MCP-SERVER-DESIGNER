@@ -1,0 +1,59 @@
+{
+  "name": "mcp-server-designer",
+  "displayName": "MCP Server Designer",
+  "description": "A Visual Studio Code extension for designing MCP servers with a tool-agnostic UI.",
+  "version": "0.1.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "activationEvents": [
+    "onCommand:mcpServerDesigner.createServer",
+    "onCommand:mcpServerDesigner.exportServer",
+    "onView:mcpServerView",
+    "onCustomEditor:mcpServerEditor"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mcpServerDesigner.createServer",
+        "title": "Create MCP Server"
+      },
+      {
+        "command": "mcpServerDesigner.exportServer",
+        "title": "Export MCP Server"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "mcpServerEditor",
+        "displayName": "MCP Server Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.mcp"
+          }
+        ]
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "mcpServerView",
+          "name": "MCP Server"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./ && npm run copy-assets",
+    "copy-assets": "mkdir -p dist/webview/styles && cp src/webview/styles/main.css dist/webview/styles/ && mkdir -p dist/webview && cp src/webview/index.html dist/webview/",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "typescript": "^4.4.3",
+    "@types/vscode": "^1.60.0",
+    "@types/node": "^16.0.0"
+  }
+}
